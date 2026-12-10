@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>About Us | Masti Mini</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <style>
+    /* ABOUT PAGE DESIGN */
+
+    body {
+      background:#FFFFFF !important;
+    }
+
+    .about-page-hero {
+      background:#FFFFFF !important;
+      text-align:center;
+      padding:55px 0 40px;
+    }
+
+    .about-page-hero h1 {
+      font-family:var(--font-display);
+      font-size:clamp(36px,5vw,55px);
+      font-weight:800;
+      line-height:1.2;
+      margin-bottom:12px;
+    }
+
+    .about-page-hero p {
+      font-family:var(--font-body);
+      color:#42536B;
+      font-size:17px;
+      font-weight:800;
+      line-height:1.8;
+      max-width:750px;
+      margin:0 auto;
+    }
+
+    .about-main-section {
+      background:#FFFFFF !important;
+      padding:35px 0 70px;
+    }
+
+    .about-band {
+      background:#F1F8FF !important;
+      border:1px solid #DCEEFF;
+      border-radius:24px;
+      padding:28px;
+      gap:35px;
+      box-shadow:0 10px 30px rgba(0,127,255,0.07);
+      overflow:hidden;
+    }
+
+    .about-media img {
+      width:100%;
+      height:100%;
+      min-height:380px;
+      object-fit:cover;
+      border-radius:18px;
+      display:block;
+    }
+
+    .about-content {
+      padding:10px 5px;
+    }
+
+    .about-content .section-kicker {
+      color:#007FFF !important;
+      font-family:var(--font-body);
+      font-weight:800;
+      font-size:14px;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+      margin-bottom:10px;
+    }
+
+    .about-content .section-title {
+      font-family:var(--font-display);
+      color:#24345F !important;
+      font-size:clamp(27px,3vw,38px);
+      font-weight:800;
+      line-height:1.25;
+      margin-bottom:15px;
+    }
+
+    .about-content .section-title .hl {
+      color:#F4B323 !important;
+    }
+
+    .about-content .section-sub {
+      color:#42536B !important;
+      font-family:var(--font-body);
+      font-size:16px;
+      font-weight:600;
+      line-height:1.9;
+      margin-bottom:22px;
+    }
+
+    .about-content .check-list {
+      display:grid;
+      gap:15px;
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
+
+    .about-content .check-list li {
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      color:#24345F;
+      font-family:var(--font-body);
+      font-size:15px;
+      font-weight:700;
+      line-height:1.6;
+    }
+
+    .about-content .check-list li i {
+      color:#007FFF !important;
+      font-size:19px;
+      margin-top:2px;
+      flex-shrink:0;
+    }
+
+    @media(max-width:768px) {
+      .about-band {
+        padding:18px;
+        gap:22px;
+      }
+
+      .about-media img {
+        min-height:250px;
+      }
+
+      .about-content {
+        padding:5px;
+      }
+
+      .about-page-hero {
+        padding:40px 0 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="siteHeader"></div>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb" style="background:#FFFFFF;">
+  <div class="container">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <span>About Us</span>
+  </div>
+</div>
+
+<!-- About Heading -->
+<div class="about-page-hero">
+  <div class="container">
+
+    <h1>
+      <span style="color:#007FFF;">About</span>
+      <span style="color:#F4B323;">Masti Mini</span>
+    </h1>
+
+    <p>
+      Play • Learn • Grow — educational toys for curious kids in Pakistan.
+    </p>
+
+  </div>
+</div>
+
+<!-- About Content -->
+<section class="section about-main-section">
+
+  <div class="container">
+
+    <div class="about-band">
+
+      <!-- About Image -->
+      <div class="about-media">
+        <img
+          src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=1000&q=80&auto=format&fit=crop"
+          alt="Kids learning through play"
+        >
+      </div>
+
+      <!-- About Text -->
+      <div class="about-content">
+
+        <div class="section-kicker">
+          Our Story
+        </div>
+
+        <h2 class="section-title">
+          Learning should feel like
+          <span class="hl">play</span>
+        </h2>
+
+        <p class="section-sub" id="aboutBody">
+          Masti Mini is a Pakistan-based educational toy store focused on playful learning. We believe every child deserves toys that spark curiosity, build skills, and make learning fun.
+        </p>
+
+        <ul class="check-list">
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Educational toys chosen for real learning value</span>
+          </li>
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Safe, colorful, and kid-friendly picks</span>
+          </li>
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Support for parents choosing the right toy</span>
+          </li>
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Delivery across Pakistan</span>
+          </li>
+
+        </ul>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="siteFooter"></div>
+
+<script src="../js/api.js"></script>
+<script src="../js/storefront.js"></script>
+
+<script>
+(async()=>{
+  const s=MM;
+
+  await MMStore.init('about');
+
+  try{
+    const r=await s.get('/api/settings/public');
+
+    if(r.data.settings?.aboutUs){
+      s.qs('#aboutBody').textContent=r.data.settings.aboutUs;
+    }
+
+  }catch(e){}
+
+})();
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>About Us | Masti Mini</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <style>
+    /* ABOUT PAGE DESIGN */
+
+    body {
+      background:#FFFFFF !important;
+    }
+
+    .about-page-hero {
+      background:#FFFFFF !important;
+      text-align:center;
+      padding:55px 0 40px;
+    }
+
+    .about-page-hero h1 {
+      font-family:var(--font-display);
+      font-size:clamp(36px,5vw,55px);
+      font-weight:800;
+      line-height:1.2;
+      margin-bottom:12px;
+    }
+
+    .about-page-hero p {
+      font-family:var(--font-body);
+      color:#42536B;
+      font-size:17px;
+      font-weight:800;
+      line-height:1.8;
+      max-width:750px;
+      margin:0 auto;
+    }
+
+    .about-main-section {
+      background:#FFFFFF !important;
+      padding:35px 0 70px;
+    }
+
+    .about-band {
+      background:#F1F8FF !important;
+      border:1px solid #DCEEFF;
+      border-radius:24px;
+      padding:28px;
+      gap:35px;
+      box-shadow:0 10px 30px rgba(0,127,255,0.07);
+      overflow:hidden;
+    }
+
+    .about-media img {
+      width:100%;
+      height:100%;
+      min-height:380px;
+      object-fit:cover;
+      border-radius:18px;
+      display:block;
+    }
+
+    .about-content {
+      padding:10px 5px;
+    }
+
+    .about-content .section-kicker {
+      color:#007FFF !important;
+      font-family:var(--font-body);
+      font-weight:800;
+      font-size:14px;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+      margin-bottom:10px;
+    }
+
+    .about-content .section-title {
+      font-family:var(--font-display);
+      color:#24345F !important;
+      font-size:clamp(27px,3vw,38px);
+      font-weight:800;
+      line-height:1.25;
+      margin-bottom:15px;
+    }
+
+    .about-content .section-title .hl {
+      color:#F4B323 !important;
+    }
+
+    .about-content .section-sub {
+      color:#42536B !important;
+      font-family:var(--font-body);
+      font-size:16px;
+      font-weight:600;
+      line-height:1.9;
+      margin-bottom:22px;
+    }
+
+    .about-content .check-list {
+      display:grid;
+      gap:15px;
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
+
+    .about-content .check-list li {
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      color:#24345F;
+      font-family:var(--font-body);
+      font-size:15px;
+      font-weight:700;
+      line-height:1.6;
+    }
+
+    .about-content .check-list li i {
+      color:#007FFF !important;
+      font-size:19px;
+      margin-top:2px;
+      flex-shrink:0;
+    }
+
+    @media(max-width:768px) {
+      .about-band {
+        padding:18px;
+        gap:22px;
+      }
+
+      .about-media img {
+        min-height:250px;
+      }
+
+      .about-content {
+        padding:5px;
+      }
+
+      .about-page-hero {
+        padding:40px 0 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="siteHeader"></div>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb" style="background:#FFFFFF;">
+  <div class="container">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <span>About Us</span>
+  </div>
+</div>
+
+<!-- About Heading -->
+<div class="about-page-hero">
+  <div class="container">
+
+    <h1>
+      <span style="color:#007FFF;">About</span>
+      <span style="color:#F4B323;">Masti Mini</span>
+    </h1>
+
+    <p>
+      Play • Learn • Grow — educational toys for curious kids in Pakistan.
+    </p>
+
+  </div>
+</div>
+
+<!-- About Content -->
+<section class="section about-main-section">
+
+  <div class="container">
+
+    <div class="about-band">
+
+      <!-- About Image -->
+      <div class="about-media">
+        <img
+          src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=1000&q=80&auto=format&fit=crop"
+          alt="Kids learning through play"
+        >
+      </div>
+
+      <!-- About Text -->
+      <div class="about-content">
+
+        <div class="section-kicker">
+          Our Story
+        </div>
+
+        <h2 class="section-title">
+          Learning should feel like
+          <span class="hl">play</span>
+        </h2>
+
+        <p class="section-sub" id="aboutBody">
+          Masti Mini is a Pakistan-based educational toy store focused on playful learning. We believe every child deserves toys that spark curiosity, build skills, and make learning fun.
+        </p>
+
+        <ul class="check-list">
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Educational toys chosen for real learning value</span>
+          </li>
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Safe, colorful, and kid-friendly picks</span>
+          </li>
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Support for parents choosing the right toy</span>
+          </li>
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Delivery across Pakistan</span>
+          </li>
+
+        </ul>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="siteFooter"></div>
+
+<script src="../js/api.js"></script>
+<script src="../js/storefront.js"></script>
+
+<script>
+(async()=>{
+  const s=MM;
+
+  await MMStore.init('about');
+
+  try{
+    const r=await s.get('/api/settings/public');
+
+    if(r.data.settings?.aboutUs){
+      s.qs('#aboutBody').textContent=r.data.settings.aboutUs;
+    }
+
+  }catch(e){}
+
+})();
+</script>
+
+</body>
+</html>
