@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Shop by Age | Masti Mini</title>
+  <meta name="description" content="Shop educational toys by age group at Masti Mini." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <style>
+    /* Same Shop by Age design as homepage */
+
+    body {
+      background: #FFFFFF !important;
+    }
+
+    #shopByAge {
+      background: #FFFFFF !important;
+      padding-top: 0;
+      padding-bottom: 65px;
+    }
+
+    #shopByAge .age-badge-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 25px 15px 15px;
+      background: #FFFFFF;
+    }
+
+    #shopByAge .age-badge-image {
+      display: block;
+      width: min(360px, 85%);
+      height: auto;
+      object-fit: contain;
+    }
+
+    #shopByAge .age-cards-wrap {
+      background: #FFFFFF;
+    }
+
+    @media (max-width: 600px) {
+      #shopByAge .age-badge-image {
+        width: min(300px, 90%);
+      }
+
+      #shopByAge {
+        padding-bottom: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="siteHeader"></div>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb" style="background:#FFFFFF;">
+    <div class="container">
+      <a href="../index.html">Home</a>
+      <span class="sep">/</span>
+      <span>Shop by Age</span>
+    </div>
+  </div>
+
+  <!-- Shop by Age Section -->
+  <section class="age-showcase" id="shopByAge">
+
+    <!-- Existing Badge Image -->
+    <div class="age-badge-wrap">
+      <img
+        src="../assets/images/Shop By Age Toy Badge.png"
+        alt="Shop by Age"
+        class="age-badge-image"
+      />
+    </div>
+
+    <!-- Age Cards -->
+    <div class="container age-cards-wrap">
+
+      <div class="age-grid age-grid-5" id="ageGrid"></div>
+
+    </div>
+
+  </section>
+
+  <div id="siteFooter"></div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/storefront.js"></script>
+
+  <script>
+  (async()=>{
+
+    const s=MM;
+    await MMStore.init('age');
+
+    let dbGroups=[];
+
+    try {
+      const r=await s.get('/api/age-groups?active=true');
+      dbGroups=r.data.items||[];
+    } catch(e) {}
+
+    const categories = [
+
+      {
+        label:'0–1 Years',
+        minAge:0,
+        maxAge:1,
+        bg:'linear-gradient(180deg,#8EDFE2 0%, #58C2C9 100%)',
+        accent:'#58C2C9',
+        labelText:'Baby Toys',
+        desc:'Little Discoveries',
+        image:'../assets/images/0-1 years.png'
+      },
+
+      {
+        label:'1–3 Years',
+        minAge:1,
+        maxAge:3,
+        bg:'linear-gradient(180deg,#F6D469 0%, #E8B63A 100%)',
+        accent:'#E8B63A',
+        labelText:'Toddler Toys',
+        desc:'Play & Explore',
+        image:'../assets/images/1-3 years.png'
+      },
+
+      {
+        label:'3–5 Years',
+        minAge:3,
+        maxAge:5,
+        bg:'linear-gradient(180deg,#FFBE7A 0%, #F08A52 100%)',
+        accent:'#F08A52',
+        labelText:'Preschool Toys',
+        desc:'Learn & Grow',
+        image:'../assets/images/3-5 years.png'
+      },
+
+      {
+        label:'5–7 Years',
+        minAge:5,
+        maxAge:7,
+        bg:'linear-gradient(180deg,#F2A9BE 0%, #E07A97 100%)',
+        accent:'#E07A97',
+        labelText:'Creative Toys',
+        desc:'Create & Imagine',
+        image:'../assets/images/5-7 years.png'
+      },
+
+      {
+        label:'7+ Years',
+        minAge:7,
+        maxAge:99,
+        bg:'linear-gradient(180deg,#6FA7E8 0%, #3E6FB8 100%)',
+        accent:'#3E6FB8',
+        labelText:'Big Kids Toys',
+        desc:'Explore More',
+        image:'../assets/images/7+ years.png'
+      }
+
+    ];
+
+    s.qs('#ageGrid').innerHTML = categories.map(c=>{
+
+      const match = dbGroups.find(g =>
+        Number(g.minAge)===c.minAge &&
+        (
+          Number(g.maxAge)===c.maxAge ||
+          (c.maxAge===99 && Number(g.maxAge)>=7)
+        )
+      ) || dbGroups.find(g =>
+        (g.label||'').replace(/s/g,'')===
+        c.label.replace(/s/g,'')
+      );
+
+      const href = match?.slug
+        ? '../pages/shop.html?ageGroupSlug=' + encodeURIComponent(match.slug)
+        : '../pages/shop.html?minAge=' + c.minAge + '&maxAge=' + c.maxAge;
+
+      return `
+
+        <a
+          class="age-card-premium"
+          href="${href}"
+          style="--age-bg:${c.bg};--age-accent:${c.accent}"
+          aria-label="Shop toys for ${s.esc(c.label)}"
+        >
+
+          <div class="age-visual">
+
+            <div class="age-circle-bg"></div>
+
+            <img
+              class="age-figure"
+              src="${c.image}"
+              alt="${s.esc(c.label)} toys"
+              loading="lazy"
+            />
+
+            <div class="age-range-text">
+              <span class="years">${s.esc(c.label.replace(' Years',''))}</span>
+              <span class="years-label">YEARS</span>
+            </div>
+
+          </div>
+
+          <div class="age-name-pill">
+            ${s.esc(c.labelText)}
+          </div>
+
+          <p class="age-desc">
+            <span class="age-stars" aria-hidden="true">✦ ✦</span>
+            ${s.esc(c.desc)}
+          </p>
+
+        </a>
+
+      `;
+
+    }).join('');
+
+  })();
+  </script>
+
+</body>
+</html>

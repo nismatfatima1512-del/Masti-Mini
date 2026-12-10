@@ -1,0 +1,307 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>My Wishlist | Masti Mini</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <style>
+    /* ==========================
+       WISHLIST PAGE DESIGN
+    ========================== */
+
+    body {
+      background: #FFFFFF !important;
+      font-family: 'Nunito', sans-serif;
+      color: #24345F;
+    }
+
+    .wishlist-hero {
+      background: #FFFFFF !important;
+      padding: 40px 15px 35px;
+      text-align: center;
+    }
+
+    .wishlist-hero h1 {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: clamp(38px, 5vw, 55px);
+      font-weight: 800;
+      color: #007FFF;
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    .wishlist-hero h1 span {
+      color: #F4B323;
+    }
+
+    .wishlist-hero p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: #42536B;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.8;
+    }
+
+    /* Wishlist Section */
+
+    .wishlist-section {
+      background: #FFFFFF;
+      padding: 20px 0 75px;
+    }
+
+    .wishlist-section .product-grid {
+      gap: 25px;
+    }
+
+    /* Product Cards */
+
+    .wishlist-section .product-card {
+      background: #F1F8FF;
+      border: 1px solid #DCEEFF;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 5px 18px rgba(0, 127, 255, 0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .wishlist-section .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0, 127, 255, 0.12);
+    }
+
+    /* Wishlist Heart */
+
+    .wishlist-section [data-wish-id] {
+      color: #FF3030 !important;
+      background: #FFFFFF !important;
+      border: 1px solid #FFE0E0 !important;
+      transition: all 0.25s ease;
+    }
+
+    .wishlist-section [data-wish-id] i {
+      color: #FF3030 !important;
+    }
+
+    .wishlist-section [data-wish-id]:hover {
+      background: #FF3030 !important;
+      border-color: #FF3030 !important;
+      transform: scale(1.08);
+    }
+
+    .wishlist-section [data-wish-id]:hover i {
+      color: #FFFFFF !important;
+    }
+
+    /* Empty Wishlist */
+
+    .wishlist-section .empty-state {
+      background: #F1F8FF;
+      border: 1px solid #DCEEFF;
+      border-radius: 22px;
+      padding: 55px 20px;
+      text-align: center;
+      box-shadow: 0 7px 22px rgba(0, 127, 255, 0.06);
+    }
+
+    .wishlist-section .empty-state > i {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 85px;
+      height: 85px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      color: #FF5050;
+      font-size: 35px;
+      margin-bottom: 18px;
+      box-shadow: 0 5px 15px rgba(0, 127, 255, 0.08);
+    }
+
+    .wishlist-section .empty-state h3 {
+      font-family: 'Baloo 2', sans-serif;
+      color: #007FFF;
+      font-size: 27px;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .wishlist-section .empty-state p {
+      color: #60718A;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .wishlist-section .empty-state .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #007FFF !important;
+      border: 1px solid #007FFF !important;
+      color: #FFFFFF !important;
+      padding: 12px 25px;
+      border-radius: 12px;
+      font-weight: 800;
+      transition: all 0.25s ease;
+    }
+
+    .wishlist-section .empty-state .btn-primary:hover {
+      background: #0069D9 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 127, 255, 0.20);
+    }
+
+    @media (max-width: 600px) {
+      .wishlist-hero {
+        padding: 30px 15px 25px;
+      }
+
+      .wishlist-hero p {
+        font-size: 15px;
+      }
+
+      .wishlist-section {
+        padding-bottom: 50px;
+      }
+
+      .wishlist-section .product-grid {
+        gap: 16px;
+      }
+
+      .wishlist-section .empty-state {
+        padding: 40px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="siteHeader"></div>
+
+<!-- Breadcrumb -->
+
+<div class="breadcrumb">
+  <div class="container">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <span>Wishlist</span>
+  </div>
+</div>
+
+<!-- Wishlist Heading -->
+
+<section class="wishlist-hero">
+  <div class="container">
+    <h1>My <span>Wishlist</span></h1>
+
+    <p>
+      Your saved educational toys, all in one place.
+      Keep your favourite toys close!
+    </p>
+  </div>
+</section>
+
+<!-- Wishlist Products -->
+
+<section class="wishlist-section">
+  <div class="container">
+
+    <div class="product-grid" id="wishGrid">
+
+      <div class="empty-state" style="grid-column:1/-1">
+        <p>Loading...</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<div id="siteFooter"></div>
+
+<script src="../js/api.js"></script>
+<script src="../js/storefront.js"></script>
+
+<script>
+(async()=>{
+  const s=MM;
+
+  await MMStore.init();
+
+  try {
+    const r=await s.get('/api/wishlist');
+    const items=r.data.items||[];
+    const grid=s.qs('#wishGrid');
+
+    if(!items.length){
+      grid.innerHTML=`
+        <div class="empty-state" style="grid-column:1/-1">
+          <i class="fa-regular fa-heart"></i>
+          <h3>Your wishlist is empty</h3>
+          <p>Save toys you love and come back anytime.</p>
+          <a class="btn btn-primary" href="../pages/shop.html" style="margin-top:16px">
+            <i class="fa-solid fa-store" style="margin-right:8px"></i>
+            Shop Toys
+          </a>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML=items.map(p=>MMStore.productCard(p)).join('');
+
+    MMStore.bindProductActions(grid);
+
+    /* Wishlist Remove Buttons */
+
+    grid.querySelectorAll('[data-wish-id]').forEach(btn=>{
+      btn.classList.add('active');
+      btn.innerHTML='<i class="fa-solid fa-heart"></i>';
+      btn.title='Remove from wishlist';
+
+      btn.onclick=async(e)=>{
+        e.preventDefault();
+        e.stopPropagation();
+
+        try {
+          await s.del('/api/wishlist/'+btn.dataset.wishId);
+          s.toast('Removed from wishlist');
+          location.reload();
+        } catch(err) {
+          s.toast(err.message,'error');
+        }
+      };
+    });
+
+  } catch(e) {
+
+    if(e.status===401){
+      location.href='../pages/login.html?next='+encodeURIComponent('../pages/wishlist.html');
+      return;
+    }
+
+    s.qs('#wishGrid').innerHTML=`
+      <div class="empty-state" style="grid-column:1/-1">
+        <p>${s.esc(e.message)}</p>
+      </div>`;
+  }
+
+})();
+</script>
+
+</body>
+</html>

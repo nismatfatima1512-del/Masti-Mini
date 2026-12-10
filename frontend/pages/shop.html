@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Shop Educational Toys | Masti Mini</title>
+
+  <meta name="description" content="Shop educational toys for kids in Pakistan. Filter by age, category, price, and learning benefits." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+
+<body class="shop-page" style="background:#FFFFFF;">
+
+  <div id="siteHeader"></div>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb" style="background:#FFFFFF;">
+    <div class="container">
+      <a href="../index.html">Home</a>
+      <span class="sep">/</span>
+      <span>Shop</span>
+    </div>
+  </div>
+
+  <!-- Shop Hero Section -->
+  <div class="page-hero"
+       style="background:#FFFFFF; text-align:center; padding:55px 0 40px;">
+
+    <div class="container">
+
+      <h1 style="
+        font-family:var(--font-display);
+        font-size:clamp(36px,5vw,55px);
+        font-weight:800;
+        text-align:center;
+        line-height:1.2;
+        margin-bottom:12px;
+      ">
+        <span style="color:#007FFF;">Shop</span>
+        <span style="color:#F4B323;">Educational Toys</span>
+      </h1>
+
+      <p style="
+        font-family:var(--font-body);
+        color:#42536B;
+        font-size:17px;
+        font-weight:800;
+        text-align:center;
+        line-height:1.8;
+        max-width:700px;
+        margin:0 auto;
+      ">
+        Browse educational toys by age, category, and price.
+        Find the right toy for learning through play.
+      </p>
+
+    </div>
+  </div>
+
+  <!-- Shop Products Section -->
+  <section class="section"
+           style="background:#FFFFFF; padding:35px 0 65px;">
+
+    <div class="container">
+
+      <div class="shop-layout">
+
+        <!-- Filters Sidebar -->
+        <aside class="filters"
+              style="
+                background:#F1F8FF;
+                border:1px solid #DCEEFF;
+                border-radius:20px;
+                padding:24px;
+                box-shadow:0 8px 25px rgba(0,127,255,0.07);
+              ">
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+
+            <h2 style="
+              font-family:var(--font-display);
+              font-size:24px;
+              font-weight:800;
+              color:#007FFF;
+            ">
+              Filters
+            </h2>
+
+            <button id="clearFilters" class="btn-xs">Clear</button>
+
+          </div>
+
+          <div class="filter-block">
+            <h3 style="color:#24345F;font-weight:800;">Search</h3>
+
+            <div class="field" style="margin:0">
+              <input id="filterSearch" type="search" placeholder="Search toys..." />
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <h3 style="color:#24345F;font-weight:800;">Educational Category</h3>
+            <div id="filterCategories"></div>
+          </div>
+
+          <div class="filter-block">
+            <h3 style="color:#24345F;font-weight:800;">Age Group</h3>
+            <div id="filterAges"></div>
+          </div>
+
+          <div class="filter-block">
+            <h3 style="color:#24345F;font-weight:800;">Budget Range</h3>
+            <div id="filterPrices"></div>
+          </div>
+
+          <div class="filter-block">
+            <h3 style="color:#24345F;font-weight:800;">Availability</h3>
+
+            <label class="filter-option">
+              <input type="checkbox" id="filterInStock" />
+              In stock only
+            </label>
+          </div>
+
+          <button class="btn btn-primary"
+                  id="applyFilters"
+                  style="width:100%;justify-content:center;margin-top:16px">
+            Apply Filters
+          </button>
+
+        </aside>
+
+        <!-- Products Area -->
+        <div>
+
+          <div class="shop-toolbar"
+               style="
+                 background:#F8FBFF;
+                 border:1px solid #E2EEFA;
+                 border-radius:15px;
+                 padding:16px 20px;
+                 margin-bottom:22px;
+               ">
+
+            <div class="count" id="resultCount">
+              Loading products...
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+
+              <label for="sortSelect"
+                     style="font-weight:800;font-size:14px;color:#24345F">
+                Sort by
+              </label>
+
+              <select id="sortSelect">
+                <option value="featured">Featured</option>
+                <option value="newest">Newest</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="popular">Popularity</option>
+                <option value="top_rated">Top Rated</option>
+              </select>
+
+            </div>
+          </div>
+
+          <!-- Product Cards -->
+          <div class="results-grid" id="productsGrid">
+
+            <div class="empty-state" style="grid-column:1/-1">
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              <p>Loading products...</p>
+            </div>
+
+          </div>
+
+          <div class="pagination" id="pagination"></div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+
+  <!-- JavaScript -->
+  <script src="../js/api.js"></script>
+  <script src="../js/storefront.js"></script>
+  <script src="../js/shop.js"></script>
+
+</body>
+</html>

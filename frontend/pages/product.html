@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product | Masti Mini</title>
+  <meta name="description" content="View educational toy details at Masti Mini." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+  <div class="breadcrumb"><div class="container"><a href="../index.html">Home</a><span class="sep">/</span><a href="../pages/shop.html">Shop</a><span class="sep">/</span><span id="crumbName">Product</span></div></div>
+  <section class="section">
+    <div class="container">
+      <div id="productWrap" class="product-detail">
+        <div class="empty-state" style="grid-column:1/-1"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading product...</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">You may also like</div>
+          <h2 class="section-title">Related <span class="hl">Toys</span></h2>
+        </div>
+      </div>
+      <div class="product-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+  <div id="siteFooter"></div>
+  <script src="../js/api.js"></script>
+  <script src="../js/storefront.js"></script>
+  <script src="../js/product.js"></script>
+</body>
+</html>

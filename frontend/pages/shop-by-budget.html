@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Play for Every Budget | Masti Mini</title>
+  <meta name="description" content="Shop educational toys by budget at Masti Mini." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+  <div class="breadcrumb"><div class="container"><a href="../index.html">Home</a><span class="sep">/</span><span>Smart Play for Every Budget</span></div></div>
+  <div class="page-hero">
+    <div class="container">
+      <div class="section-kicker" style="justify-content:center">Smart Play for Every Budget</div>
+      <h1>Smart Play for Every Budget</h1>
+      <p>Quality educational toys at prices that work for every family. Select a budget range to see matching toys.</p>
+    </div>
+  </div>
+  <section class="section"><div class="container"><div class="price-grid" id="budgetGrid"></div><div style="text-align:center;margin-top:28px"><a class="btn btn-outline" href="../pages/shop.html">Browse All Toys</a></div></div></section>
+  <div id="siteFooter"></div>
+  <script src="../js/api.js"></script>
+  <script src="../js/storefront.js"></script>
+  <script>
+  (async()=>{const s=MM; await MMStore.init('budget');
+    try{const r=await s.get('/api/price-ranges?active=true'); const items=r.data.items||[];
+      s.qs('#budgetGrid').innerHTML = items.length ? items.map(p=>{ const max=p.max?`&maxPrice=${p.max}`:''; const min=p.min!==undefined&&p.min!==null?`&minPrice=${p.min}`:''; return `
+        <a class="price-card" href="../pages/shop.html?${min}${max}">
+          <div class="label">Budget Range</div>
+          <div class="amount">${s.esc(p.label)}</div>
+          <p style="color:var(--ink-muted);font-size:14px;margin:8px 0 10px">Find great educational toys in this range.</p>
+          <div class="shop">Shop Now <i class="fa-solid fa-arrow-right"></i></div>
+        </a>`; }).join('') : '<div class="empty-state" style="grid-column:1/-1"><p>No budget ranges available yet.</p></div>';
+    }catch(e){ s.qs('#budgetGrid').innerHTML='<p>Unable to load budget ranges.</p>'; }
+  })();
+  </script>
+</body>
+</html>

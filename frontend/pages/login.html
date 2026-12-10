@@ -1,0 +1,324 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Login | Masti Mini</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <style>
+    /* ==========================
+       LOGIN PAGE DESIGN
+    ========================== */
+
+    body {
+      background: #FFFFFF !important;
+      font-family: 'Nunito', sans-serif;
+      color: #24345F;
+    }
+
+    .login-section {
+      background: #FFFFFF;
+      padding: 65px 15px 75px;
+    }
+
+    .login-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Login Card */
+
+    .login-card {
+      width: 100%;
+      max-width: 460px;
+      box-sizing: border-box;
+      padding: 40px;
+      background: #F1F8FF;
+      border: 1px solid #DCEEFF;
+      border-radius: 24px;
+      box-shadow: 0 10px 35px rgba(0, 127, 255, 0.09);
+    }
+
+    /* Login Icon */
+
+    .login-icon {
+      width: 75px;
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      color: #007FFF;
+      font-size: 30px;
+      box-shadow: 0 5px 18px rgba(0, 127, 255, 0.09);
+    }
+
+    /* Heading */
+
+    .login-card h1 {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      color: #007FFF;
+      text-align: center;
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+
+    .login-card h1 span {
+      color: #F4B323;
+    }
+
+    .login-card .sub {
+      color: #60718A;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.7;
+      margin: 0 0 28px;
+    }
+
+    /* Input Fields */
+
+    .login-card .field {
+      margin-bottom: 20px;
+    }
+
+    .login-card label {
+      display: block;
+      color: #24345F;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .login-card input {
+      width: 100%;
+      min-height: 51px;
+      box-sizing: border-box;
+      padding: 13px 15px;
+      border: 1.5px solid #DCEEFF;
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: #24345F;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    .login-card input:focus {
+      border-color: #007FFF;
+      box-shadow: 0 0 0 4px rgba(0, 127, 255, 0.10);
+    }
+
+    .login-card input::placeholder {
+      color: #A0AEC0;
+    }
+
+    /* Login Button */
+
+    .login-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 52px;
+      margin-top: 8px;
+      border: 1px solid #007FFF !important;
+      border-radius: 12px;
+      background: #007FFF !important;
+      color: #FFFFFF !important;
+      font-family: 'Nunito', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .login-button:hover {
+      background: #0069D9 !important;
+      border-color: #0069D9 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 17px rgba(0, 127, 255, 0.20);
+    }
+
+    /* Register Link */
+
+    .login-card .auth-alt {
+      margin: 24px 0 0;
+      text-align: center;
+      color: #60718A;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .login-card .auth-alt a {
+      color: #007FFF;
+      font-weight: 800;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .login-card .auth-alt a:hover {
+      color: #F4B323;
+      text-decoration: underline;
+    }
+
+    /* Error Message */
+
+    .login-card #msg {
+      margin-bottom: 15px;
+      font-weight: 800;
+      line-height: 1.6;
+    }
+
+    .login-card #msg.show {
+      display: block;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 550px) {
+      .login-section {
+        padding: 40px 15px 55px;
+      }
+
+      .login-card {
+        padding: 30px 22px;
+        border-radius: 19px;
+      }
+
+      .login-card h1 {
+        font-size: 30px;
+      }
+
+      .login-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="siteHeader"></div>
+
+<!-- Login Section -->
+
+<section class="login-section">
+  <div class="container">
+
+    <div class="login-wrap">
+
+      <div class="login-card">
+
+        <div class="login-icon">
+          <i class="fa-solid fa-user"></i>
+        </div>
+
+        <h1>Welcome <span>Back!</span></h1>
+
+        <p class="sub">
+          Log in to your Masti Mini account.
+        </p>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input
+            id="email"
+            type="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+          >
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+          >
+        </div>
+
+        <div id="msg" class="form-error"></div>
+
+        <button class="btn btn-primary login-button" id="loginBtn">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          Log In
+        </button>
+
+        <p class="auth-alt">
+          Don't have an account?
+          <a href="../pages/register.html">Create one</a>
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<div id="siteFooter"></div>
+
+<script src="../js/api.js"></script>
+<script src="../js/storefront.js"></script>
+
+<script>
+(async()=>{
+  const s=MM;
+
+  await MMStore.init();
+
+  s.qs('#loginBtn').onclick=async()=>{
+    const msg=s.qs('#msg');
+    msg.className='form-error';
+    msg.textContent='';
+
+    try {
+      const r=await s.post('/api/auth/login',{
+        email:s.qs('#email').value.trim(),
+        password:s.qs('#password').value
+      });
+
+      await s.post('/api/cart/merge',{
+        sessionId:s.getCartSession()
+      }).catch(()=>{});
+
+      const next=s.getParam('next')||'../pages/account.html';
+
+      location.href=next.startsWith('/') ? ('..'+next) : next;
+
+    } catch(e) {
+      msg.classList.add('show');
+      msg.textContent=e.message||'Login failed.';
+    }
+  };
+
+})();
+</script>
+
+</body>
+</html>

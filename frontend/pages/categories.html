@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Educational Categories | Masti Mini</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+
+<body style="background:#FFFFFF;">
+
+  <div id="siteHeader"></div>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb" style="background:#FFFFFF;">
+    <div class="container">
+      <a href="../index.html">Home</a>
+      <span class="sep">/</span>
+      <span>Educational Categories</span>
+    </div>
+  </div>
+
+  <!-- Categories Heading -->
+  <div class="page-hero"
+       style="background:#FFFFFF;text-align:center;padding:55px 0 40px;">
+
+    <div class="container">
+
+      <h1 style="
+        font-family:var(--font-display);
+        font-size:clamp(36px,5vw,55px);
+        font-weight:800;
+        text-align:center;
+        line-height:1.2;
+        margin-bottom:12px;
+      ">
+        <span style="color:#007FFF;">Shop by</span>
+        <span style="color:#F4B323;">Educational Category</span>
+      </h1>
+
+      <p style="
+        font-family:var(--font-body);
+        color:#42536B;
+        font-size:17px;
+        font-weight:800;
+        text-align:center;
+        line-height:1.8;
+        max-width:750px;
+        margin:0 auto;
+      ">
+        Explore educational toy categories designed for creativity,
+        problem-solving, and hands-on learning.
+      </p>
+
+    </div>
+  </div>
+
+  <!-- Categories Section -->
+  <section class="section"
+           style="background:#FFFFFF;padding:35px 0 65px;">
+
+    <div class="container">
+
+      <div class="cat-grid" id="catGrid"></div>
+
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+
+  <!-- JavaScript -->
+  <script src="../js/api.js"></script>
+  <script src="../js/storefront.js"></script>
+
+  <script>
+  (async()=>{
+    const s=MM;
+    await MMStore.init('categories');
+
+    const r=await s.get('/api/categories?active=true')
+      .catch(()=>({data:{items:[]}}));
+
+    const items=r.data.items||[];
+
+    s.qs('#catGrid').innerHTML = items.length
+      ? items.map(c=>{
+
+        const img = c.image
+          ? '<img src="'+s.imgUrl(c.image)+'" alt="'+s.esc(c.name)+'" loading="lazy">'
+          : '<div class="cat-icon"><i class="fa-solid fa-shapes"></i></div>';
+
+        return `
+          <a class="cat-card cat-card-pro"
+             href="../pages/shop.html?categorySlug=${encodeURIComponent(c.slug)}"
+             style="
+               background:#F1F8FF;
+               border:1px solid #DCEEFF;
+               border-radius:20px;
+               padding:18px;
+               box-shadow:0 8px 25px rgba(0,127,255,0.06);
+               text-decoration:none;
+             ">
+
+            <div class="cat-visual"
+                 style="
+                   background:#FFFFFF;
+                   border:1px solid #E2EEFA;
+                   border-radius:15px;
+                   overflow:hidden;
+                 ">
+              ${img}
+            </div>
+
+            <h3 style="
+              font-family:var(--font-display);
+              color:#007FFF;
+              font-weight:800;
+              margin-top:15px;
+            ">
+              ${s.esc(c.name)}
+            </h3>
+
+            <p style="
+              font-family:var(--font-body);
+              color:#42536B;
+              font-weight:600;
+              line-height:1.7;
+            ">
+              ${s.esc(c.description||'Explore educational toys')}
+            </p>
+
+            <span class="age-link"
+                  style="color:#007FFF;font-weight:800;">
+              Shop now
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+
+          </a>
+        `;
+      }).join('')
+
+      : `
+        <div class="empty-state" style="grid-column:1/-1">
+          <h3>No categories yet</h3>
+          <p>Categories will appear here once added from the admin dashboard.</p>
+        </div>
+      `;
+  })();
+  </script>
+
+</body>
+</html>

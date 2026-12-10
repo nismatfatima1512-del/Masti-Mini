@@ -1,0 +1,372 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Shopping Cart | Masti Mini</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <style>
+    /* ==========================
+       CART PAGE DESIGN
+    ========================== */
+
+    body {
+      background: #FFFFFF !important;
+      font-family: 'Nunito', sans-serif;
+      color: #24345F;
+    }
+
+    .cart-hero {
+      background: #FFFFFF !important;
+      padding: 40px 15px 35px;
+      text-align: center;
+    }
+
+    .cart-hero h1 {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: clamp(38px, 5vw, 54px);
+      font-weight: 800;
+      color: #007FFF;
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    .cart-hero h1 span {
+      color: #F4B323;
+    }
+
+    .cart-hero p {
+      color: #42536B;
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .cart-section {
+      background: #FFFFFF;
+      padding: 20px 0 70px;
+    }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(280px, 0.85fr);
+      gap: 25px;
+      align-items: start;
+    }
+
+    /* Cart Table */
+
+    .cart-table-wrap {
+      background: #F1F8FF;
+      border: 1px solid #DCEEFF;
+      border-radius: 20px;
+      padding: 18px;
+      overflow-x: auto;
+      box-shadow: 0 7px 22px rgba(0, 127, 255, 0.06);
+    }
+
+    .cart-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #FFFFFF;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .cart-table thead {
+      background: #007FFF;
+    }
+
+    .cart-table th {
+      background: #007FFF !important;
+      color: #FFFFFF !important;
+      padding: 17px 14px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: left;
+      white-space: nowrap;
+      border: none;
+    }
+
+    .cart-table td {
+      padding: 16px 14px;
+      color: #42536B;
+      font-size: 14px;
+      font-weight: 700;
+      border-bottom: 1px solid #E8F1FA;
+      background: #FFFFFF;
+      vertical-align: middle;
+    }
+
+    .cart-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cart-table tbody tr:hover td {
+      background: #F8FBFF;
+    }
+
+    .cart-table .empty-state {
+      text-align: center;
+      color: #718096;
+      padding: 45px 15px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    /* Order Summary */
+
+    .cart-section .summary-card {
+      background: #F1F8FF;
+      border: 1px solid #DCEEFF;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 7px 22px rgba(0, 127, 255, 0.07);
+    }
+
+    .cart-section .summary-card h3 {
+      font-family: 'Baloo 2', sans-serif;
+      color: #007FFF;
+      font-size: 27px;
+      font-weight: 800;
+      margin: 0 0 22px;
+      padding-bottom: 13px;
+      border-bottom: 2px solid #DCEEFF;
+    }
+
+    .cart-section .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 0;
+      color: #42536B;
+      font-size: 15px;
+      font-weight: 700;
+      border-bottom: 1px solid #DCEEFF;
+    }
+
+    .cart-section .summary-row strong {
+      color: #24345F;
+      font-weight: 800;
+    }
+
+    .cart-section .summary-row.total {
+      color: #24345F;
+      font-size: 18px;
+      font-weight: 800;
+      border-bottom: none;
+      padding-top: 19px;
+    }
+
+    .cart-section .summary-row.total span:last-child {
+      color: #007FFF;
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .cart-section .helper {
+      color: #60718A;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    /* Buttons */
+
+    .cart-section .btn {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      box-sizing: border-box;
+      min-height: 48px;
+      border-radius: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      transition: all 0.25s ease;
+    }
+
+    .cart-section .btn-primary {
+      background: #007FFF !important;
+      border: 1px solid #007FFF !important;
+      color: #FFFFFF !important;
+    }
+
+    .cart-section .btn-primary:hover {
+      background: #0069D9 !important;
+      border-color: #0069D9 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 127, 255, 0.20);
+    }
+
+    .cart-section .btn-outline {
+      background: #FFFFFF !important;
+      color: #007FFF !important;
+      border: 1.5px solid #007FFF !important;
+    }
+
+    .cart-section .btn-outline:hover {
+      background: #FFF7DF !important;
+      border-color: #F4B323 !important;
+      color: #24345F !important;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-section .summary-card {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .cart-hero {
+        padding: 30px 15px;
+      }
+
+      .cart-hero p {
+        font-size: 15px;
+      }
+
+      .cart-table-wrap {
+        padding: 10px;
+        border-radius: 15px;
+      }
+
+      .cart-table th,
+      .cart-table td {
+        padding: 12px 10px;
+        font-size: 12px;
+      }
+
+      .cart-section .summary-card {
+        padding: 20px;
+        border-radius: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="siteHeader"></div>
+
+  <div class="breadcrumb">
+    <div class="container">
+      <a href="../index.html">Home</a>
+      <span class="sep">/</span>
+      <span>Cart</span>
+    </div>
+  </div>
+
+  <!-- Cart Heading -->
+
+  <section class="cart-hero">
+    <div class="container">
+      <h1>Your <span>Cart</span></h1>
+      <p>Review your toys before checkout.</p>
+    </div>
+  </section>
+
+  <!-- Shopping Cart -->
+
+  <section class="cart-section">
+    <div class="container">
+
+      <div class="cart-layout">
+
+        <div class="cart-table-wrap">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th></th>
+              </tr>
+            </thead>
+
+            <tbody id="cartBody">
+              <tr>
+                <td colspan="5" class="empty-state">Loading cart...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Order Summary -->
+
+        <div class="summary-card">
+
+          <h3>Order Summary</h3>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="subtotal">Rs. 0</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span id="shippingNote">Calculated at checkout</span>
+          </div>
+
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="total">Rs. 0</span>
+          </div>
+
+          <p class="helper" style="margin:14px 0 0">
+            Delivery charges depend on your city/area.
+            COD availability is confirmed at checkout.
+          </p>
+
+          <a class="btn btn-primary"
+             href="../pages/checkout.html"
+             style="width:100%;justify-content:center;margin-top:20px">
+            <i class="fa-solid fa-lock" style="margin-right:8px"></i>
+            Proceed to Checkout
+          </a>
+
+          <a class="btn btn-outline"
+             href="../pages/shop.html"
+             style="width:100%;justify-content:center;margin-top:10px">
+            <i class="fa-solid fa-arrow-left" style="margin-right:8px"></i>
+            Continue Shopping
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/storefront.js"></script>
+  <script src="../js/cart.js"></script>
+
+</body>
+</html>

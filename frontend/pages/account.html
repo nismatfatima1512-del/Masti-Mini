@@ -1,0 +1,399 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>My Account | Masti Mini</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+
+<body style="background:#FFFFFF;">
+
+<div id="siteHeader"></div>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb" style="background:#FFFFFF;">
+  <div class="container">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <span>My Account</span>
+  </div>
+</div>
+
+<!-- Account Heading -->
+<div class="page-hero"
+     style="background:#FFFFFF;text-align:center;padding:55px 0 40px;">
+
+  <div class="container">
+
+    <h1 style="
+      font-family:var(--font-display);
+      font-size:clamp(36px,5vw,55px);
+      font-weight:800;
+      line-height:1.2;
+      text-align:center;
+      margin-bottom:12px;
+    ">
+      <span style="color:#007FFF;">My</span>
+      <span style="color:#F4B323;">Account</span>
+    </h1>
+
+    <p style="
+      font-family:var(--font-body);
+      color:#42536B;
+      font-size:17px;
+      font-weight:800;
+      text-align:center;
+      line-height:1.8;
+      max-width:650px;
+      margin:0 auto;
+    ">
+      Manage your profile, addresses, and orders.
+    </p>
+
+  </div>
+</div>
+
+<!-- Account Section -->
+<section class="section" style="background:#FFFFFF;padding:35px 0 65px;">
+
+  <div class="container">
+
+    <div class="account-layout">
+
+      <!-- Account Navigation -->
+      <aside class="account-nav"
+        style="
+          background:#F1F8FF;
+          border:1px solid #DCEEFF;
+          border-radius:20px;
+          padding:20px;
+          box-shadow:0 8px 25px rgba(0,127,255,0.07);
+        ">
+
+        <a href="#" data-tab="profile" class="active">
+          <i class="fa-regular fa-user"></i> Profile
+        </a>
+
+        <a href="#" data-tab="addresses">
+          <i class="fa-solid fa-location-dot"></i> Addresses
+        </a>
+
+        <a href="../pages/orders.html">
+          <i class="fa-solid fa-bag-shopping"></i> My Orders
+        </a>
+
+        <a href="../pages/wishlist.html">
+          <i class="fa-regular fa-heart"></i> Wishlist
+        </a>
+
+        <a href="../pages/track-order.html">
+          <i class="fa-solid fa-truck"></i> Track Order
+        </a>
+
+        <button id="logoutBtn">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+
+      </aside>
+
+      <!-- Account Content -->
+      <div>
+
+        <!-- Profile Panel -->
+        <div class="account-panel" id="tab-profile"
+          style="
+            background:#FFFFFF;
+            border:1px solid #E2EEFA;
+            border-radius:20px;
+            padding:28px;
+            box-shadow:0 8px 25px rgba(0,127,255,0.06);
+          ">
+
+          <h2 style="color:#007FFF;font-family:var(--font-display);">
+            Profile
+          </h2>
+
+          <div class="field">
+            <label>Full Name</label>
+            <input id="pName">
+          </div>
+
+          <div class="field">
+            <label>Email</label>
+            <input id="pEmail" disabled>
+          </div>
+
+          <div class="field">
+            <label>Phone</label>
+            <input id="pPhone">
+          </div>
+
+          <div id="profileMsg" class="form-error"></div>
+
+          <button class="btn btn-primary" id="saveProfile">
+            Save Profile
+          </button>
+
+          <hr style="margin:28px 0;border:0;border-top:1px solid #E2EEFA">
+
+          <h2 style="
+            font-family:var(--font-display);
+            font-size:26px;
+            color:#007FFF;
+          ">
+            Change Password
+          </h2>
+
+          <div class="field">
+            <label>Current Password</label>
+            <input id="curPass" type="password">
+          </div>
+
+          <div class="field">
+            <label>New Password</label>
+            <input id="newPass" type="password">
+          </div>
+
+          <div class="field">
+            <label>Confirm New Password</label>
+            <input id="newPass2" type="password">
+          </div>
+
+          <div id="passMsg" class="form-error"></div>
+
+          <button class="btn btn-outline" id="savePass">
+            Update Password
+          </button>
+
+        </div>
+
+        <!-- Addresses Panel -->
+        <div class="account-panel" id="tab-addresses"
+          style="
+            display:none;
+            background:#FFFFFF;
+            border:1px solid #E2EEFA;
+            border-radius:20px;
+            padding:28px;
+            box-shadow:0 8px 25px rgba(0,127,255,0.06);
+          ">
+
+          <h2 style="color:#007FFF;font-family:var(--font-display);">
+            Saved Addresses
+          </h2>
+
+          <div id="addressList"></div>
+
+          <hr style="margin:24px 0;border:0;border-top:1px solid #E2EEFA">
+
+          <h3 style="
+            font-family:var(--font-display);
+            font-size:24px;
+            color:#007FFF;
+            margin-bottom:14px;
+          ">
+            Add Address
+          </h3>
+
+          <div class="field-row">
+
+            <div class="field">
+              <label>Full Name</label>
+              <input id="aName">
+            </div>
+
+            <div class="field">
+              <label>Phone</label>
+              <input id="aPhone">
+            </div>
+
+          </div>
+
+          <div class="field-row">
+
+            <div class="field">
+              <label>City</label>
+              <input id="aCity">
+            </div>
+
+            <div class="field">
+              <label>Area</label>
+              <input id="aArea">
+            </div>
+
+          </div>
+
+          <div class="field">
+            <label>Complete Address</label>
+            <textarea id="aAddr"></textarea>
+          </div>
+
+          <div id="addrMsg" class="form-error"></div>
+
+          <button class="btn btn-primary" id="addAddrBtn">
+            Save Address
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="siteFooter"></div>
+
+<script src="../js/api.js"></script>
+<script src="../js/storefront.js"></script>
+
+<script>
+(async()=>{
+  const s=MM;
+  await MMStore.init();
+
+  let user=null;
+
+  try{
+    const r=await s.get('/api/auth/me');
+    user=r.data.user;
+
+    if(!user){
+      location.href='../pages/login.html?next='+encodeURIComponent('../pages/account.html');
+      return;
+    }
+  }catch(e){
+    location.href='../pages/login.html?next='+encodeURIComponent('../pages/account.html');
+    return;
+  }
+
+  s.qs('#pName').value=user.name||'';
+  s.qs('#pEmail').value=user.email||'';
+  s.qs('#pPhone').value=user.phone||'';
+
+  renderAddresses(user.addresses||[]);
+
+  function renderAddresses(list){
+    s.qs('#addressList').innerHTML = list.length
+      ? list.map(a=>`
+        <div style="padding:14px 0;border-bottom:1px solid #E2EEFA">
+          <strong>${s.esc(a.label||'Address')}</strong>
+          ${a.isDefault?'<span class="pill green">Default</span>':''}
+          <div class="small">${s.esc(a.fullName||'')} • ${s.esc(a.phone||'')}</div>
+          <div class="small">${s.esc([a.address,a.area,a.city,a.province].filter(Boolean).join(', '))}</div>
+          <button class="btn-xs danger" style="margin-top:8px" data-del-addr="${a._id}">Remove</button>
+        </div>
+      `).join('')
+      : '<p class="small">No saved addresses yet.</p>';
+
+    s.qsa('[data-del-addr]').forEach(btn=>btn.onclick=async()=>{
+      await s.del('/api/auth/addresses/'+btn.dataset.delAddr);
+      const r=await s.get('/api/auth/me');
+      renderAddresses(r.data.user.addresses||[]);
+      s.toast('Address removed');
+    });
+  }
+
+  s.qsa('[data-tab]').forEach(a=>a.onclick=(e)=>{
+    e.preventDefault();
+
+    s.qsa('[data-tab]').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+
+    ['profile','addresses'].forEach(t=>{
+      s.qs('#tab-'+t).style.display =
+        (a.dataset.tab===t)?'block':'none';
+    });
+  });
+
+  s.qs('#saveProfile').onclick=async()=>{
+    const msg=s.qs('#profileMsg');
+    msg.className='form-error';
+
+    try{
+      await s.put('/api/auth/profile',{
+        name:s.qs('#pName').value.trim(),
+        phone:s.qs('#pPhone').value.trim()
+      });
+
+      msg.className='form-success show';
+      msg.textContent='Profile updated.';
+    }catch(e){
+      msg.classList.add('show');
+      msg.textContent=e.message;
+    }
+  };
+
+  s.qs('#savePass').onclick=async()=>{
+    const msg=s.qs('#passMsg');
+    msg.className='form-error';
+
+    try{
+      await s.put('/api/auth/password',{
+        currentPassword:s.qs('#curPass').value,
+        newPassword:s.qs('#newPass').value,
+        confirmPassword:s.qs('#newPass2').value
+      });
+
+      msg.className='form-success show';
+      msg.textContent='Password updated.';
+
+      s.qs('#curPass').value=
+      s.qs('#newPass').value=
+      s.qs('#newPass2').value='';
+    }catch(e){
+      msg.classList.add('show');
+      msg.textContent=e.message;
+    }
+  };
+
+  s.qs('#addAddrBtn').onclick=async()=>{
+    const msg=s.qs('#addrMsg');
+    msg.className='form-error';
+
+    try{
+      await s.post('/api/auth/addresses',{
+        fullName:s.qs('#aName').value.trim(),
+        phone:s.qs('#aPhone').value.trim(),
+        city:s.qs('#aCity').value.trim(),
+        area:s.qs('#aArea').value.trim(),
+        address:s.qs('#aAddr').value.trim(),
+        isDefault:true
+      });
+
+      const r=await s.get('/api/auth/me');
+      renderAddresses(r.data.user.addresses||[]);
+
+      ['aName','aPhone','aCity','aArea','aAddr'].forEach(id=>{
+        s.qs('#'+id).value='';
+      });
+
+      msg.className='form-success show';
+      msg.textContent='Address saved.';
+    }catch(e){
+      msg.classList.add('show');
+      msg.textContent=e.message;
+    }
+  };
+
+  s.qs('#logoutBtn').onclick=async()=>{
+    await s.post('/api/auth/logout',{});
+    location.href='../index.html';
+  };
+
+})();
+</script>
+
+</body>
+</html>

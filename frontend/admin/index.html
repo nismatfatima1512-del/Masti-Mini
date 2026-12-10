@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Masti Mini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <style>
+    .admin-view{display:none}.admin-view.active{display:block}
+    .admin-sidebar .brand{margin-bottom:8px}
+    .stat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:24px}
+    @media(max-width:1200px){.stat-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){.stat-grid{grid-template-columns:1fr 1fr}}
+    .mini-table{width:100%}.mini-table th,.mini-table td{padding:10px 8px;border-bottom:1px solid #EFE7D8;text-align:left;font-size:14px;vertical-align:top}
+    .mini-table th{font-size:12px;text-transform:uppercase;color:#8A7B6D}
+    .pill{display:inline-flex;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;background:#FEF3C7;color:#B45309}
+    .pill.green{background:#D1FAE5;color:#047857}.pill.red{background:#FEE2E2;color:#B91C1C}.pill.blue{background:#DBEAFE;color:#1D4ED8}.pill.gray{background:#F3F4F6;color:#4B5563}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-grid .full{grid-column:1/-1}
+    @media(max-width:800px){.form-grid{grid-template-columns:1fr}}
+    .toolbar{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+    .toolbar input,.toolbar select{padding:10px 12px;border:1.5px solid #E7D8BE;border-radius:10px}
+    .modal{position:fixed;inset:0;background:rgba(40,20,10,.35);display:none;align-items:center;justify-content:center;padding:24px;z-index:1000}
+    .modal.open{display:flex}
+    .modal-card{background:#fff;border-radius:20px;max-width:860px;width:100%;max-height:90vh;overflow:auto;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+    .modal-head{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:18px}
+    .modal-head h3{font-family:var(--font-display);font-size:28px;font-weight:800}
+    .small{font-size:13px;color:var(--ink-muted)}
+    .notif-item{padding:12px 0;border-bottom:1px solid #EFE7D8}
+    .notif-item.unread{background:#FFFBEB;margin:0 -10px;padding:12px 10px;border-radius:10px}
+  </style>
+</head>
+<body>
+  <!-- Login -->
+  <div id="adminLoginView" class="admin-login-wrap">
+    <div class="admin-login-card">
+      <div style="text-align:center;margin-bottom:22px">
+        <div style="font-family:var(--font-display);font-size:40px;font-weight:800;color:var(--primary-deep)">Masti <span style="color:var(--accent)">Mini</span></div>
+        <div style="font-weight:800;color:#8A7B6D;letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin-top:4px">Admin Dashboard</div>
+      </div>
+      <div class="notice"><i class="fa-solid fa-lock" style="margin-right:8px"></i>Secure admin access only. Please log in to continue.</div>
+      <div class="field"><label for="adminEmail">Admin Email</label><input id="adminEmail" type="email" value="naseem_512@yahoo.com" autocomplete="username"></div>
+      <div class="field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter admin password"></div>
+      <div id="adminLoginError" class="form-error"></div>
+      <button class="btn btn-primary" id="adminLoginBtn" style="width:100%;justify-content:center;margin-top:8px">Login to Dashboard</button>
+      <p class="small" style="margin-top:16px;text-align:center">This area is protected. Customers cannot access admin features.</p>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="adminApp" class="admin-shell" style="display:none">
+    <aside class="admin-sidebar">
+      <div class="brand" style="display:flex;align-items:center;gap:10px">
+        <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#FCD34D,#F59E0B);display:flex;align-items:center;justify-content:center;color:#7C2D12;font-size:20px"><i class="fa-solid fa-crown"></i></div>
+        <div><div class="brand-name">Masti <span style="color:#FDBA74">Mini</span></div><div style="font-size:11px;color:#DCC9A8;font-weight:700;letter-spacing:.1em;text-transform:uppercase">Admin Panel</div></div>
+      </div>
+      <nav class="admin-side-nav" id="adminNav">
+        <a href="#dashboard" data-view="dashboard" class="active"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+        <a href="#products" data-view="products"><i class="fa-solid fa-box"></i> Products</a>
+        <a href="#categories" data-view="categories"><i class="fa-solid fa-tags"></i> Categories</a>
+        <a href="#age-groups" data-view="age-groups"><i class="fa-solid fa-children"></i> Age Groups</a>
+        <a href="#price-ranges" data-view="price-ranges"><i class="fa-solid fa-tags"></i> Budget Ranges</a>
+        <a href="#collections" data-view="collections"><i class="fa-solid fa-layer-group"></i> Collections</a>
+        <a href="#orders" data-view="orders"><i class="fa-solid fa-bag-shopping"></i> Orders</a>
+        <a href="#customers" data-view="customers"><i class="fa-solid fa-users"></i> Customers</a>
+        <a href="#payments" data-view="payments"><i class="fa-solid fa-credit-card"></i> Payments</a>
+        <a href="#delivery" data-view="delivery"><i class="fa-solid fa-truck"></i> Delivery & Payment</a>
+        <a href="#reviews" data-view="reviews"><i class="fa-solid fa-star"></i> Reviews</a>
+        <a href="#homepage" data-view="homepage"><i class="fa-solid fa-house"></i> Homepage & Banners</a>
+        <a href="#content" data-view="content"><i class="fa-solid fa-file-lines"></i> Website Content</a>
+        <a href="#inquiries" data-view="inquiries"><i class="fa-solid fa-envelope"></i> Inquiries</a>
+        <a href="#settings" data-view="settings"><i class="fa-solid fa-gear"></i> Settings</a>
+        <button id="adminLogoutBtn" style="margin-top:10px"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </nav>
+    </aside>
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1 id="viewTitle">Dashboard</h1>
+          <p style="color:var(--ink-muted)" id="viewSubtitle">Welcome back to Masti Mini.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm" id="notifBtn"><i class="fa-regular fa-bell"></i> Notifications <span id="notifBadge" class="badge-count" style="position:static;display:none;margin-left:4px">0</span></button>
+          <div id="adminUserLabel" style="font-weight:700;color:var(--ink-soft)"></div>
+        </div>
+      </div>
+
+      <section id="view-dashboard" class="admin-view active">
+        <div class="stat-grid" id="statsGrid"></div>
+        <div class="admin-panel">
+          <div class="toolbar"><h2 style="margin:0">Recent Orders</h2><a class="btn btn-outline btn-sm" href="#orders" data-view-link="orders">View All</a></div>
+          <div class="admin-table-wrap"><table class="mini-table"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th>Date</th></tr></thead><tbody id="recentOrdersBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="view-products" class="admin-view">
+        <div class="admin-panel">
+          <div class="toolbar">
+            <div style="display:flex;gap:10px;flex-wrap:wrap"><input id="productSearch" placeholder="Search products..." /><button class="btn btn-outline btn-sm" id="refreshProducts">Refresh</button></div>
+            <button class="btn btn-primary btn-sm" id="newProductBtn"><i class="fa-solid fa-plus"></i> Add Product</button>
+          </div>
+          <div class="admin-table-wrap"><table class="mini-table"><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody id="productsBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="view-categories" class="admin-view"><div class="admin-panel"><div class="toolbar"><h2 style="margin:0">Categories</h2><button class="btn btn-primary btn-sm" id="newCategoryBtn"><i class="fa-solid fa-plus"></i> Add Category</button></div><div class="admin-table-wrap"><table class="mini-table"><thead><tr><th>Name</th><th>Slug</th><th>Active</th><th>Home</th><th>Actions</th></tr></thead><tbody id="categoriesBody"></tbody></table></div></div></section>
+      <section id="view-age-groups" class="admin-view"><div class="admin-panel"><div class="toolbar"><h2 style="margin:0">Age Groups</h2><button class="btn btn-primary btn-sm" id="newAgeBtn"><i class="fa-solid fa-plus"></i> Add Age Group</button></div><div class="admin-table-wrap"><table class="mini-table"><thead><tr><th>Label</th><th>Range</th><th>Active</th><th>Actions</th></tr></thead><tbody id="ageGroupsBody"></tbody></table></div></div></section>
+      <section id="view-price-ranges" class="admin-view"><div class="admin-panel"><div class="toolbar"><h2 style="margin:0">Smart Play for Every Budget (Price Ranges)</h2><button class="btn btn-primary btn-sm" id="newPriceRangeBtn"><i class="fa-solid fa-plus"></i> Add Budget Range</button></div><p class="small" style="margin-bottom:14px">These ranges power the "Smart Play for Every Budget" section and shop filters. Example: Under Rs. 1500, Rs. 1500 - Rs. 3000.</p><div class="admin-table-wrap"><table class="mini-table"><thead><tr><th>Label</th><th>Min</th><th>Max</th><th>Active</th><th>Home</th><th>Sort</th><th>Actions</th></tr></thead><tbody id="priceRangesBody"></tbody></table></div></div></section>
+
+      <section id="view-collections" class="admin-view"><div class="admin-panel"><div class="toolbar"><h2 style="margin:0">Stories & Collections</h2><button class="btn btn-primary btn-sm" id="newCollectionBtn"><i class="fa-solid fa-plus"></i> Add Story / Collection</button></div><p class="small" style="margin-bottom:14px">Manage the Instagram-style homepage story strip. Add any heading, thumbnail image URL, display order, and active/home visibility. Clicking a story opens the matching collection in the shop.</p><div class="admin-table-wrap"><table class="mini-table"><thead><tr><th>Heading</th><th>Slug</th><th>Active</th><th>Home</th><th>Sort</th><th>Actions</th></tr></thead><tbody id="collectionsBody"></tbody></table></div></div></section>
+
+      <section id="view-orders" class="admin-view"><div class="admin-panel"><div class="toolbar"><h2 style="margin:0">Orders</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><select id="orderStatusFilter"><option value="">All statuses</option><option>Pending</option><option>Confirmed</option><option>Processing</option><option>Packed</option><option>Shipped</option><option>Out for Delivery</option><option>Delivered</option><option>Cancelled</option><option>Returned</option></select><button class="btn btn-outline btn-sm" id="refreshOrders">Refresh</button></div></div><div class="admin-table-wrap"><table class="mini-table"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Method</th><th>Payment</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="ordersBody"></tbody></table></div></div></section>
+
+      <section id="view-customers" class="admin-view"><div class="admin-panel"><div class="toolbar"><h2 style="margin:0">Customers</h2><button class="btn btn-outline btn-sm" id="refreshCustomers">Refresh</button></div><div class="admin-table-wrap"><table class="mini-table"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th></tr></thead><tbody id="customersBody"></tbody></table></div></div></section>
+
+      <section id="view-payments" class="admin-view"><div class="admin-panel"><div class="toolbar"><h2 style="margin:0">Payments</h2><button class="btn btn-outline btn-sm" id="refreshPayments">Refresh</button></div><div class="admin-table-wrap"><table class="mini-table"><thead><tr><th>Order</th><th>Method</th><th>Provider</th><th>Amount</th><th>Status</th><th>Txn Ref</th><th>Date</th></tr></thead><tbody id="paymentsBody"></tbody></table></div></div></section>
+
+      <section id="view-delivery" class="admin-view">
+        <div class="admin-panel"><div class="toolbar"><h2 style="margin:0">Delivery Zones</h2><button class="btn btn-primary btn-sm" id="newZoneBtn"><i class="fa-solid fa-plus"></i> Add Zone</button></div>
+          <p class="small" style="margin-bottom:14px">Configure city/area delivery, shipping charges, and whether COD/online payment is available. Checkout uses these rules.</p>
+          <div class="admin-table-wrap"><table class="mini-table"><thead><tr><th>City/Area</th><th>Shipping</th><th>COD</th><th>Online</th><th>Active</th><th>ETA</th><th>Actions</th></tr></thead><tbody id="zonesBody"></tbody></table></div></div>
+        <div class="admin-panel"><div class="toolbar"><h2 style="margin:0">Couriers</h2><button class="btn btn-primary btn-sm" id="newCourierBtn"><i class="fa-solid fa-plus"></i> Add Courier</button></div>
+          <div class="admin-table-wrap"><table class="mini-table"><thead><tr><th>Name</th><th>COD</th><th>Tracking</th><th>Active</th><th>Actions</th></tr></thead><tbody id="couriersBody"></tbody></table></div></div>
+      </section>
+
+      <section id="view-reviews" class="admin-view"><div class="admin-panel"><div class="toolbar"><h2 style="margin:0">Reviews</h2><button class="btn btn-outline btn-sm" id="refreshReviews">Refresh</button></div><div class="admin-table-wrap"><table class="mini-table"><thead><tr><th>Product</th><th>Customer</th><th>Rating</th><th>Comment</th><th>Status</th><th>Home</th><th>Actions</th></tr></thead><tbody id="reviewsBody"></tbody></table></div></div></section>
+
+      <section id="view-homepage" class="admin-view">
+        <div class="admin-panel"><div class="toolbar"><h2 style="margin:0">Homepage Hero</h2><button class="btn btn-primary btn-sm" id="saveHeroBtn">Save Hero</button></div>
+          <p class="small" style="margin-bottom:14px">This controls the main homepage banner content. You can also manage hero banners in the Banners table below (first active hero banner is used).</p>
+          <div class="form-grid">
+            <div class="field"><label>Heading</label><input id="heroTitle" placeholder="Little Toys, Big Smiles!"></div>
+            <div class="field"><label>Subtitle (small)</label><input id="heroSubtitle" placeholder="Fun toys for curious kids"></div>
+            <div class="field full"><label>Description</label><textarea id="heroBody" placeholder="Short supporting description"></textarea></div>
+            <div class="field"><label>Primary Button Text</label><input id="heroBtnText" placeholder="Shop Now"></div>
+            <div class="field"><label>Primary Button Link</label><input id="heroBtnLink" placeholder="/pages/shop.html"></div>
+            <div class="field"><label>Secondary Button Text</label><input id="heroBtn2Text" placeholder="Shop by Age"></div>
+            <div class="field"><label>Secondary Button Link</label><input id="heroBtn2Link" placeholder="/pages/shop-by-age.html"></div>
+            <div class="field full"><label>Hero Image URL (paste upload URL or image URL)</label><input id="heroImage" placeholder="/uploads/banners/your-image.jpg"></div>
+          </div>
+        </div>
+        <div class="admin-panel"><div class="toolbar"><h2 style="margin:0">Banners</h2><button class="btn btn-primary btn-sm" id="newBannerBtn"><i class="fa-solid fa-plus"></i> Add Banner</button></div>
+          <p class="small" style="margin-bottom:14px">Manage homepage hero/promo banners. Use placement <strong>hero</strong> for the main homepage banner. You can set image, text, buttons, active status, and display order.</p>
+          <div class="admin-table-wrap"><table class="mini-table"><thead><tr><th>Title</th><th>Placement</th><th>Active</th><th>Image</th><th>Actions</th></tr></thead><tbody id="bannersBody"></tbody></table></div></div>
+      </section>
+
+      <section id="view-content" class="admin-view">
+        <div class="admin-panel"><div class="toolbar"><h2 style="margin:0">Website Content</h2><button class="btn btn-primary btn-sm" id="saveContentBtn">Save Content</button></div>
+          <div class="form-grid">
+            <div class="field full"><label>About Us</label><textarea id="contentAbout"></textarea></div>
+            <div class="field full"><label>Shipping & Delivery Policy</label><textarea id="contentShipping"></textarea></div>
+            <div class="field full"><label>Return & Refund Policy</label><textarea id="contentReturn"></textarea></div>
+            <div class="field full"><label>Privacy Policy</label><textarea id="contentPrivacy"></textarea></div>
+            <div class="field full"><label>Terms & Conditions</label><textarea id="contentTerms"></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-inquiries" class="admin-view"><div class="admin-panel"><div class="toolbar"><h2 style="margin:0">Contact Inquiries</h2><button class="btn btn-outline btn-sm" id="refreshInquiries">Refresh</button></div><div class="admin-table-wrap"><table class="mini-table"><thead><tr><th>Name</th><th>Contact</th><th>Subject</th><th>Message</th><th>Status</th><th>Date</th></tr></thead><tbody id="inquiriesBody"></tbody></table></div></div></section>
+
+      <section id="view-settings" class="admin-view">
+        <div class="admin-panel"><div class="toolbar"><h2 style="margin:0">Store Settings</h2><button class="btn btn-primary btn-sm" id="saveSettingsBtn">Save Settings</button></div>
+          <div class="form-grid">
+            <div class="field"><label>Brand Name</label><input id="setBrandName"></div>
+            <div class="field"><label>Tagline</label><input id="setTagline"></div>
+            <div class="field"><label>Contact Email</label><input id="setEmail"></div>
+            <div class="field"><label>Contact Phone</label><input id="setPhone"></div>
+            <div class="field"><label>WhatsApp Number</label><input id="setWhatsapp"></div>
+            <div class="field"><label>Business City</label><input id="setBusinessCity"></div>
+            <div class="field full"><label>Address</label><input id="setAddress"></div>
+            <div class="field"><label>Default Shipping Charge (Rs.)</label><input id="setShip" type="number" min="0"></div>
+            <div class="field"><label>Free Shipping Threshold (Rs., 0=off)</label><input id="setFreeShip" type="number" min="0"></div>
+            <div class="field"><label>COD Enabled Globally</label><select id="setCod"><option value="true">Yes</option><option value="false">No</option></select></div>
+            <div class="field"><label>Online Payment Enabled Globally</label><select id="setOnline"><option value="true">Yes</option><option value="false">No</option></select></div>
+            <div class="field"><label>Payment Provider</label><select id="setProvider"><option value="sandbox">Sandbox/Test</option><option value="safepay">Safepay (configure credentials)</option><option value="payfast">PayFast (configure credentials)</option><option value="jazzcash">JazzCash (configure credentials)</option><option value="easypaisa">Easypaisa (configure credentials)</option></select></div>
+            <div class="field"><label>Payment Mode</label><select id="setPayMode"><option value="sandbox">Sandbox/Test</option><option value="live">Live (only after real setup)</option></select></div>
+            <div class="field full"><label>Footer About</label><textarea id="setFooterAbout"></textarea></div>
+            <div class="field full"><label>Announcement Bar</label><input id="setAnnouncement"></div>
+          </div>
+          <p class="small" style="margin-top:14px">Payment gateway secrets must stay in server environment variables (.env), not in browser settings. Live mode should only be enabled after real credentials and verification are configured.</p>
+        </div>
+        <div class="admin-panel"><h2>Admin Account</h2><p class="small" id="adminAccountInfo"></p><p class="small" style="margin-top:8px">To change the super admin password securely, update <code>ADMIN_PASSWORD</code> in your server <code>.env</code> and run a controlled password update script/process. The password is stored as a bcrypt hash in MongoDB.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="modal"><div class="modal-card"><div class="modal-head"><h3 id="modalTitle">Modal</h3><button class="btn-xs" id="modalClose">Close</button></div><div id="modalBody"></div></div></div>
+
+  <script>
+    (function(){
+      // Load Socket.IO when served by the backend; harmlessly skip when opened as a local file.
+      var s=document.createElement('script');
+      s.src = (location.protocol === 'file:') ? '' : '/socket.io/socket.io.js';
+      if(s.src){ s.onerror=function(){}; document.head.appendChild(s); }
+    })();
+  </script>
+  <script src="../js/api.js"></script>
+  <script src="../admin/admin.js"></script>
+</body>
+</html>

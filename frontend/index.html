@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masti Mini | Play ? Learn ? Grow | Toy Store in Pakistan</title>
+  <meta name="description" content="Masti Mini is a colorful toy store in Pakistan. Shop by age, price, and featured picks for playful learning and happy kids." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main>
+    <!-- Instagram-style category/collection stories (hidden when empty) -->
+    <section class="story-strip-section" id="storyStripSection" style="display:none" aria-label="Collections">
+      <div class="container">
+        <div class="story-strip-shell">
+          <button class="story-nav story-nav-prev" id="storyPrev" aria-label="Previous collections" type="button"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="story-strip" id="storyStrip" tabindex="0"></div>
+          <button class="story-nav story-nav-next" id="storyNext" aria-label="Next collections" type="button"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promotional banner (admin-managed, hidden when none active) -->
+    <section class="promo-banner-section" id="promoBannerSection" style="display:none">
+      <div class="container">
+        <a class="promo-banner-card" id="promoBannerLink" href="./pages/shop.html">
+          <img id="promoBannerImage" src="" alt="Masti Mini promotion" loading="lazy" />
+          <div class="promo-banner-overlay" id="promoBannerOverlay">
+            <span class="promo-banner-kicker" id="promoBannerKicker">Special Promotion</span>
+            <h2 id="promoBannerTitle"></h2>
+            <p id="promoBannerText"></p>
+            <span class="btn btn-primary promo-banner-btn" id="promoBannerBtn">Shop Now</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Hero -->
+    <section class="hero" id="heroSection">
+      <div class="hero-decor hero-decor-yellow" aria-hidden="true"></div>
+      <div class="hero-decor hero-decor-blue" aria-hidden="true"></div>
+      <div class="hero-decor hero-decor-cloud hero-decor-cloud-a" aria-hidden="true"></div>
+      <div class="hero-decor hero-decor-cloud hero-decor-cloud-b" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="hero-copy-decor" aria-hidden="true">
+            <span class="hero-star hero-star-a"><i class="fa-solid fa-star"></i></span>
+            <span class="hero-star hero-star-b"><i class="fa-solid fa-star"></i></span>
+            <span class="hero-sparkle"><i class="fa-solid fa-sparkles"></i></span>
+          </div>
+          <p class="hero-kicker"><i class="fa-solid fa-wand-magic-sparkles"></i> Playful learning for every little mind</p>
+          <h1 class="hero-title" id="heroTitle"><span class="hero-title-main">Shop the Best Toys for Kids &amp; Babies</span><span class="hl">Smart Choices, Happy Kids!</span></h1>
+          <p class="hero-text" id="heroText">Discover fun, educational and safe toys designed to spark imagination, build skills and bring joy!</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary hero-btn-shop" id="heroBtn1" href="./pages/shop.html"><i class="fa-solid fa-bag-shopping"></i> SHOP NOW <i class="fa-solid fa-arrow-right hero-btn-arrow" aria-hidden="true"></i></a>
+            <a class="btn btn-outline hero-btn-age" id="heroBtn2" href="./pages/shop-by-age.html"><i class="fa-solid fa-child-reaching"></i> SHOP BY AGE</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-visual-decor" aria-hidden="true">
+            <span class="hero-ring hero-ring-a"></span>
+            <span class="hero-ring hero-ring-b"></span>
+            <span class="hero-dot hero-dot-a"></span>
+            <span class="hero-dot hero-dot-b"></span>
+          </div>
+          <div class="hero-visual-main">
+            <img id="heroImage" src="./assets/images/Playing Kids.png" alt="Children playing with colorful educational toys" />
+          </div>
+        </div>
+      </div>
+      <div class="hero-bottom-shapes" aria-hidden="true">
+        <span class="hero-shape-left"></span>
+        <span class="hero-shape-right"></span>
+      </div>
+    </section>
+    <!-- 3. Shop by Age -->
+<section class="age-showcase" id="shopByAge">
+
+    <div class="age-banner-head">
+        <div class="age-banner-inner">
+
+            <img
+                src="./assets/images/Shop By Age Toy Badge.png"
+                alt="Shop by Age - Discover toys for every stage of childhood"
+                class="age-banner-image"
+            >
+
+        </div>
+    </div>
+
+    <div class="container age-cards-wrap">
+        <div class="age-grid age-grid-5" id="ageGrid"></div>
+    </div>
+
+</section>
+
+
+<!-- 4. Featured Products -->
+<section class="section featured-products-section" id="featuredSection">
+  <div class="container">
+
+    <!-- Featured Products Banner -->
+    <div class="featured-banner">
+
+      <!-- Replace this path with your actual banner image path -->
+      <img
+        src="./assets/images/featured-products-banner.png"
+        alt="Featured Products"
+        class="featured-banner-image"
+      >
+
+      <!-- View All Button -->
+      <a
+        class="featured-view-all"
+        id="viewAllProductsBtn"
+        href="./pages/shop.html"
+      >
+        View All
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+    </div>
+
+    <!-- Featured Products Display Container -->
+    <div class="featured-products-container">
+
+      <!-- Existing JavaScript loads real products here -->
+      <div class="product-grid" id="featuredGrid">
+        <div class="empty-state" style="grid-column:1/-1">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <p>Loading products...</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- 5. Shop by Price (existing design preserved, widened to fit layout) -->
+    <section class="section section-budget" id="shopByPrice">
+      <div class="container">
+        <div class="section-head center">
+          <div>
+            <div class="section-kicker">Shop by Price</div>
+            <h2 class="section-title" id="priceSectionTitle" style="color:#2F67BA">Smart Play for <span class="hl">Every Budget</span></h2>
+            <p class="section-sub" id="priceSectionSub">Great learning experiences don't have to cost more. Discover educational toys that fit your budget.</p>
+          </div>
+        </div>
+        <div class="price-grid budget-grid" id="priceGrid"></div>
+      </div>
+    </section>
+
+
+    <!-- 6. Customer Reviews -->
+    <section class="section section-alt" id="reviewsSection">
+      <div class="container">
+        <div class="section-head center">
+          <div class="reviews-title-wrap">
+            <h2 class="section-title" id="reviewsSectionTitle" style="color:#2F67BA">OUR CUSTOMERS' <span class="hl" style="color:#D99612">REVIEWS</span></h2>
+            <div class="section-divider-dotted" aria-hidden="true"></div>
+            <p class="section-sub" id="reviewsSectionSub">Real feedback from families who shop with Masti Mini.</p>
+          </div>
+        </div>
+        <div class="review-grid" id="reviewGrid"></div>
+      </div>
+    </section>
+
+    <!-- 7. Why Shop With Us / Trust Benefits -->
+    <section class="section" id="whySection">
+      <div class="container">
+        <div class="section-head center">
+          <div>
+            <div class="section-kicker">Why Shop With Us</div>
+            <h2 class="section-title" id="whySectionTitle">A Toy Store Parents Can <span class="hl">Trust</span></h2>
+            <p class="section-sub" id="whySectionSub">Everything you need for a happy, easy toy-shopping experience.</p>
+          </div>
+        </div>
+        <div class="why-grid" id="whyGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Existing Footer -->
+  <div id="siteFooter"></div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/storefront.js"></script>
+  <script src="./js/home.js"></script>
+</body>
+</html>
+
